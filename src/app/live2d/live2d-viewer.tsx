@@ -66,7 +66,7 @@ export default function Live2DViewer() {
 				;(window as unknown as { PIXI: unknown }).PIXI = PIXI
 
 				const PIXIApp = (
-					PIXI as { Application: new (opts: { view: HTMLCanvasElement; width?: number; height?: number; backgroundAlpha?: number }) => PixiAppInstance }
+					PIXI as { Application: new (opts: { view: HTMLCanvasElement; width?: number; height?: number; backgroundAlpha?: number; resolution?: number; autoDensity?: boolean; antialias?: boolean }) => PixiAppInstance }
 				).Application
 
 				const Live2DModel = (PIXI as { live2d?: { Live2DModel: { from: (url: string) => Promise<Live2DModelInstance> } } }).live2d?.Live2DModel
@@ -87,7 +87,10 @@ export default function Live2DViewer() {
 					view: canvas,
 					width,
 					height,
-					backgroundAlpha: 0
+					backgroundAlpha: 0,
+					resolution: window.devicePixelRatio || 1,
+					autoDensity: true,
+					antialias: true
 				})
 
 				const model = await Live2DModel.from(MODEL_URL)
