@@ -141,6 +141,21 @@ export default function SocialButtons() {
 		const hasLabel = Boolean(button.label)
 		const iconSize = hasLabel ? 'size-6' : 'size-8'
 
+		if (button.type === 'bilibili') {
+			return (
+				<motion.a
+					key={button.id}
+					href={button.value}
+					target='_blank'
+					{...commonProps}
+					className={`font-averia flex items-center gap-2 rounded-xl border bg-[#FB7299] text-xl text-white ${!hasLabel ? 'p-1.5' : 'px-3 py-1.5'}`}
+					style={{ boxShadow: ' inset 0 0 12px rgba(255, 255, 255, 0.4)' }}>
+					<Icon className={'size-8'} />
+					{hasLabel && button.label}
+				</motion.a>
+			)
+		}
+
 		if (button.type === 'github') {
 			return (
 				<motion.a
