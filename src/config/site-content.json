@@ -47,6 +47,13 @@
 			"value": "https://github.com/DFRGSJ",
 			"label": "Github",
 			"order": 1
+		},
+		{
+			"id": "bilibili",
+			"type": "bilibili",
+			"value": "https://space.bilibili.com/2005675626",
+			"label": "哔哩哔哩",
+			"order": 2
 		}
 	],
 	"clockShowSeconds": false,
